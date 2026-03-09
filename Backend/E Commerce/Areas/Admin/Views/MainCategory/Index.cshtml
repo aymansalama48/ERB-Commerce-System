@@ -1,0 +1,214 @@
+﻿@model IEnumerable<Domains.TbMainCategory>
+
+@{
+    ViewData["Title"] = "قائمة الفئات الرئيسية";
+}
+<style>
+
+    /* حاوي الحقل والزر معًا */
+    .input-icon-group {
+        position: relative;
+    }
+
+        /* تعديل حقل الإدخال ليترك مسافة للزر */
+        .input-icon-group .form-control {
+            /* بما أن التصميم من اليمين لليسار،
+          نضيف مسافة على اليسار لوضع الزر فيها
+        */
+            padding-left: 40px !important;
+        }
+
+    /* تصميم زر الحذف 'x' */
+    .btn-close-style {
+        position: absolute;
+        top: 50%;
+        left: 10px; /* المسافة من الحافة اليسرى */
+        transform: translateY(-50%);
+        /* إزالة الخلفية والحدود ليبدو كجزء من الحقل */
+        background: transparent;
+        border: none;
+        font-size: 1.5rem; /* حجم الأيقونة */
+        line-height: 1;
+        color: #9e9e9e; /* لون رمادي باهت */
+
+        cursor: pointer;
+        opacity: 0.7;
+        transition: all 0.2s ease;
+    }
+
+        /* تأثير عند مرور الماوس فوق الزر */
+        .btn-close-style:hover {
+            opacity: 1;
+            color: #dc3545; /* يتحول للون الأحمر عند التمرير */
+        }
+
+        /* لإزالة أي تحديد أزرق عند الضغط على الزر */
+        .btn-close-style:focus {
+            outline: none;
+            box-shadow: none;
+        }
+</style>
+
+<div id="main-content" class="fade-content">
+
+    <div class="page-header">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="page-header-left">
+                    <h3>
+                        @ViewData["Title"]
+                        <small>لوحة تحكم Multikart</small>
+                    </h3>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <ol class="breadcrumb pull-right">
+                    <li class="breadcrumb-item">
+                        <a asp-controller="Home" asp-action="Index" data-link>
+                            <i data-feather="home"></i>
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">المنتجات</li>
+                    <li class="breadcrumb-item active">الفئات</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>قائمة الفئات</h5>
+                        <div class="card-header-right">
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addCategoryModal">
+                                إضافة فئة جديدة
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="categories-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">اسم الفئة</th>
+                                        <th scope="col">الحالة</th>
+                                        <th scope="col">تاريخ الإنشاء</th>
+                                        <th scope="col">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ttable">
+                                    @if (Model != null && Model.Any())
+                                    {
+                                        int counter = 1;
+                                        foreach (var category in Model)
+                                        {
+                                            <tr>
+                                                <th scope="row">@(counter++)</th>
+                                                <td>@category.Name</td>
+                                                <td>
+                                                    @if (category.IsActive)
+                                                    {
+                                                        <span class="badge badge-success">مفعل</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge badge-danger">غير مفعل</span>
+                                                    }
+                                                </td>
+                                                <td>@category.CreatedAt?.ToString("yyyy/MM/dd")</td>
+                                                <td>
+                                                    <a asp-controller="Categories" asp-action="Edit" asp-route-id="@category.ID" class="btn btn-info btn-sm" data-link title="تعديل">
+                                                        <i class="fa fa-edit"></i>
+                                                    </a>
+                                                    <button type="button" class="btn btn-danger btn-sm" title="حذف" onclick="deleteCategory(@category.ID)">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="5" class="text-center">لا توجد بيانات لعرضها.</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة الإضافة -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <form id="add-category-form">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة فئة وتفاصيلها</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- الفئة الرئيسية -->
+                    <h6>بيانات الفئة الرئيسية</h6>
+                    <hr class="mt-0">
+                    <div class="form-group mb-3">
+                        <label for="main-category-name"><span>*</span> اسم الفئة:</label>
+                        <input class="form-control" id="main-category-name" placeholder="مثال: إلكترونيات">
+                        <span id="main-category-name-validation" class="text-danger mt-1 d-block"></span>
+                    </div>
+
+                    <div class="form-group d-flex align-items-center gap-2">
+                        <input type="checkbox" id="main-category-active" class="mr-2" checked>
+                        <label for="main-category-active" class="mb-0">مفعل</label>
+                    </div>
+
+                    <!-- الفئات الفرعية -->
+                    <h6 class="mt-4">الفئات الفرعية</h6>
+                    <hr class="mt-0">
+
+                    <div id="subcategories-container">
+                        <div id="subelem" class="subcategory-group mb-3">
+                            <div class="input-icon-group">
+                                <input name="subCategoryName" class="form-control subcategory-input" placeholder="اسم الفئة الفرعية" />
+
+                               
+                            </div>
+
+                            <div class="form-group mt-2 d-flex align-items-center gap-2">
+                                <input type="checkbox" name="Catis" class="subcategory-active mr-2">
+                                <label class="mb-0">تفعيل علي الصفحة الرئيسية</label>
+                            </div>
+
+                            <span class="text-danger d-block mt-1"></span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="add-subcategory-btn" onclick="MainCategory.AddNewSupCategory()" class="btn btn-secondary btn-sm mt-2">
+                        <i class="fa fa-plus"></i> إضافة فئة فرعية
+                    </button>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-dismiss="modal">إغلاق</button>
+                    <button type="button" onclick="MainCategory.saveData()" class="btn btn-primary">حفظ الكل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    
+        <script src="~/js/apiHelper.js"></script>
+    <script src="~/js/MainCategory.js"></script>
+}

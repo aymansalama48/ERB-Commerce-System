@@ -1,0 +1,347 @@
+/* القائمة الجانبية للموبايل */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    z-index: 9999;
+    transition: all 0.3s ease-in-out;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* رأس القائمة */
+.mobile-sidebar-header {
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    background: #f8f9fa;
+}
+
+.mobile-sidebar-header h5 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* زر الإغلاق */
+.close-sidebar {
+    padding: 8px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-sidebar:hover {
+    color: var(--primary-color);
+}
+
+/* محتوى القائمة */
+.mobile-sidebar-content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* الأقسام */
+.sidebar-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    color: #999;
+    text-transform: uppercase;
+}
+
+/* قسم المستخدم */
+.sidebar-user-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info i {
+    font-size: 2.5rem;
+    color: #666;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.welcome-text {
+    margin: 0 0 5px 0;
+    color: #666;
+}
+
+.auth-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.auth-links .separator {
+    margin: 0 5px;
+    color: #ccc;
+}
+
+/* الروابط السريعة */
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.quick-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.quick-link:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.quick-link i {
+    font-size: 20px;
+}
+
+.quick-link .badge {
+    margin-right: auto;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* روابط التنقل */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    background: #f8f9fa;
+    color: var(--primary-color);
+}
+
+.nav-item i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+/* معلومات الاتصال */
+.contact-section {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-info i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+.contact-info small {
+    display: block;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.phone-number {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .mobile-sidebar {
+        width: 380px;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-sidebar {
+        width: 320px;
+    }
+}
+
+.mobile-sidebar.active {
+    right: 0;
+}
+
+/* الخلفية المعتمة */
+.mobile-sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.mobile-sidebar-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* رأس القائمة */
+.mobile-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.mobile-sidebar-header h5 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-sidebar {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* محتوى القائمة */
+.mobile-sidebar-content {
+    padding: 20px;
+}
+
+/* قسم المستخدم */
+.user-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info i {
+    font-size: 2rem;
+    color: #666;
+}
+
+.user-text {
+    flex: 1;
+}
+
+.welcome-text {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.user-actions {
+    font-size: 15px;
+}
+
+.user-actions a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.user-actions .separator {
+    margin: 0 5px;
+    color: #666;
+}
+
+/* تنسيق زر التبديل */
+.mobile-nav-toggle {
+    padding: 5px;
+    font-size: 24px;
+    border: none;
+    background: none;
+    color: #333;
+    cursor: pointer;
+    /* تثبيت الزر في مكانه */
+    position: relative !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* منع أي حركة عند الضغط على الزر */
+.mobile-nav-toggle:active,
+.mobile-nav-toggle:focus {
+    transform: none !important;
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+@media (min-width: 1200px) {
+    .mobile-nav-toggle {
+        display: none;
+    }
+}

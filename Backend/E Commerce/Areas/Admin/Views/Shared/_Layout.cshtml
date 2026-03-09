@@ -1,0 +1,664 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Multikart admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities.">
+    <meta name="keywords" content="admin template, Multikart admin template, dashboard template, flat admin template, responsive admin template, web app">
+    <meta name="author" content="pixelstrap">
+    <link rel="icon" href="@Url.Content("~/Admin/assets/images/dashboard/favicon.png")" type="image/x-icon">
+    <link rel="shortcut icon" href="@Url.Content("~/Admin/assets/images/dashboard/favicon.png")" type="image/x-icon">
+    <title>Multikart - Premium Admin Template</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/fontawesome.css")">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/flag-icon.css")">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/icofont.css")">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/prism.css")">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/chartist.css")">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/bootstrap.css")">
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Admin/assets/css/admin.css")">
+
+    @RenderSection("Styles", required: false)
+
+</head>
+
+<body class="rtl">
+
+    <div class="page-wrapper">
+
+
+
+
+
+
+       
+        <div class="page-main-header">
+            <div class="main-header-right row">
+                <div class="main-header-left d-lg-none">
+                    <div class="logo-wrapper">
+                        <a href="index.html">
+                            <img class="blur-up lazyloaded" src="@Url.Content("~/Admin/assets/images/dashboard/multikart-logo.png")" alt="شعار الموقع">
+                        </a>
+                    </div>
+                </div>
+                <div class="mobile-sidebar">
+                    <div class="media-body text-right switch-sm">
+                        <label class="switch">
+                            <a href="#"><i id="sidebar-toggle" data-feather="align-left"></i></a>
+                        </label>
+                    </div>
+                </div>
+                <div class="nav-right col">
+                    <ul class="nav-menus">
+
+                        <li>
+                            <form class="form-inline search-form">
+                                <div class="form-group">
+                                    <input class="form-control-plaintext" type="search" placeholder="ابحث..">
+                                    <span class="d-sm-none mobile-search"><i data-feather="search"></i></span>
+                                </div>
+                            </form>
+                        </li>
+                        <li class="onhover-dropdown">
+                            <div class="media align-items-center">
+                                <img class="align-self-center pull-right img-50 rounded-circle blur-up lazyloaded" src="@Url.Content("~/Admin/assets/images/dashboard/man.png")" alt="صورة المستخدم">
+                                <div class="dotted-animation"><span class="animate-circle"></span><span class="main-circle"></span></div>
+                            </div>
+                            <ul class="profile-dropdown onhover-show-div p-20 profile-dropdown-hover text-right" dir="rtl" style="right: 0;">
+                                <li><a href="#"><i data-feather="user"></i>تعديل الملف الشخصي</a></li>
+                                <li><a href="#"><i data-feather="mail"></i>البريد الوارد</a></li>
+                                <li><a href="#"><i data-feather="lock"></i>قفل الشاشة</a></li>
+                                <li><a href="#"><i data-feather="settings"></i>الإعدادات</a></li>
+                                <li><a href="#"><i data-feather="log-out"></i>تسجيل الخروج</a></li>
+                            </ul>
+                        </li>
+                        <li><a class="text-dark" href="#!" onclick="javascript:toggleFullScreen()"><i data-feather="maximize-2"></i></a></li>
+                        <li class="onhover-dropdown">
+                            <a class="txt-dark" href="#">
+                                <h6>عربي</h6>
+                            </a>
+                            <ul class="language-dropdown onhover-show-div p-20">
+                                <li><a href="#" data-lng="en"><i class="flag-icon flag-icon-us"></i> الإنجليزية</a></li>
+                                <li><a href="#" data-lng="es"><i class="flag-icon flag-icon-es"></i> الإسبانية</a></li>
+                                <li><a href="#" data-lng="pt"><i class="flag-icon flag-icon-pt"></i> البرتغالية</a></li>
+                                <li><a href="#" data-lng="fr"><i class="flag-icon flag-icon-fr"></i> الفرنسية</a></li>
+                            </ul>
+                        </li>
+                        <li class="onhover-dropdown">
+                            <i data-feather="bell"></i>
+                            <span class="badge badge-pill badge-primary pull-right notification-badge">3</span>
+                            <span class="dot"></span>
+                            <ul class="notification-dropdown onhover-show-div p-0">
+                                <li>الإشعارات <span class="badge badge-pill badge-primary pull-right">3</span></li>
+                                <li>
+                                    <div class="media">
+                                        <div class="media-body">
+                                            <h6 class="mt-0"><span><i class="shopping-color" data-feather="shopping-bag"></i></span>طلبك جاهز للشحن..!</h6>
+                                            <p class="mb-0">هذا نص تجريبي.</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="media">
+                                        <div class="media-body">
+                                            <h6 class="mt-0 txt-success"><span><i class="download-color font-success" data-feather="download"></i></span>اكتمل التحميل</h6>
+                                            <p class="mb-0">هذا نص تجريبي.</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="media">
+                                        <div class="media-body">
+                                            <h6 class="mt-0 txt-danger"><span><i class="alert-color font-danger" data-feather="alert-circle"></i></span>250 ميجا بايت ملفات غير مرغوب فيها</h6>
+                                            <p class="mb-0">هذا نص تجريبي.</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="txt-dark"><a href="#">عرض جميع الإشعارات</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><i class="right_side_toggle" data-feather="message-square"></i><span class="dot"></span></a></li>
+
+                    </ul>
+                    <div class="d-lg-none mobile-toggle pull-right"><i data-feather="more-horizontal"></i></div>
+                </div>
+            </div>
+        </div>       <div class="page-body-wrapper">
+
+            <div class="page-sidebar">
+                <div class="main-header-left d-none d-lg-block">
+                    <div class="logo-wrapper">
+                        <a asp-controller="Home" asp-action="Index">
+                            <img class="blur-up lazyloaded" src="@Url.Content("~/Admin/assets/images/dashboard/multikart-logo.png")" alt="شعار الموقع">
+                        </a>
+                    </div>
+                </div>
+                <div class="sidebar custom-scrollbar">
+                    <div class="sidebar-user text-center">
+                        <div>
+                            <img class="img-60 rounded-circle lazyloaded blur-up" src="@Url.Content("~/Admin/assets/images/dashboard/man.png")" alt="صورة المستخدم">
+                        </div>
+                        <h6 class="mt-3 f-14">اسم المستخدم</h6>
+                        <p>المدير العام.</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li>
+                            <a class="sidebar-header" data-link asp-controller="Home" asp-action="Index">
+                                <i data-feather="home"></i><span>لوحة التحكم</span>
+                            </a>
+                        </li>
+
+
+
+
+
+
+                        <li>
+                            <a class="sidebar-header" data-menu-button="true" href="#"><i data-feather="box"></i> <span>المنتجات</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a data-link asp-controller="MainCategory" asp-action="Index"><i class="fa fa-circle"></i>الفئات</a></li>
+                                <li><a hx-get="/Admin/MainCategory" hx-target="#main-content" hx-push-url="true">الفئات معدله</a></li>
+
+                                <li><a asp-controller="Items" asp-action="List"><i class="fa fa-circle"></i>قائمة المنتجات</a></li>
+
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="dollar-sign"></i><span>المبيعات</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Sales" asp-action="Order"><i class="fa fa-circle"></i>الطلبات</a></li>
+                                <li><a asp-controller="Sales" asp-action="Transactions"><i class="fa fa-circle"></i>المعاملات</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="tag"></i><span>الكوبونات</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Coupons" asp-action="CouponList"><i class="fa fa-circle"></i>قائمة الكوبونات</a></li>
+                                <li><a asp-controller="Coupons" asp-action="CouponCreate"><i class="fa fa-circle"></i>إنشاء كوبون</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href="#"><i data-feather="clipboard"></i><span>الصفحات</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Pages" asp-action="PagesList"><i class="fa fa-circle"></i>قائمة الصفحات</a></li>
+                                <li><a asp-controller="Pages" asp-action="PageCreate"><i class="fa fa-circle"></i>إنشاء صفحة</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" asp-controller="Media" asp-action="Index"><i data-feather="camera"></i><span>الوسائط</span></a>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href="#"><i data-feather="align-left"></i><span>القوائم</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Menus" asp-action="MenuList"><i class="fa fa-circle"></i>قوائم التنقل</a></li>
+                                <li><a asp-controller="Menus" asp-action="CreateMenu"><i class="fa fa-circle"></i>إنشاء قائمة</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="user-plus"></i><span>المستخدمين</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Users" asp-action="UserList"><i class="fa fa-circle"></i>قائمة المستخدمين</a></li>
+                                <li><a asp-controller="Users" asp-action="CreateUser"><i class="fa fa-circle"></i>إضافة مستخدم</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="users"></i><span>التجار</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Vendors" asp-action="ListVendor"><i class="fa fa-circle"></i>قائمة التجار</a></li>
+                                <li><a asp-controller="Vendors" asp-action="CreateVendors"><i class="fa fa-circle"></i>إضافة تاجر</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="chrome"></i><span>الإعدادات المحلية</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Localization" asp-action="Translations"><i class="fa fa-circle"></i>الترجمات</a></li>
+                                <li><a asp-controller="Localization" asp-action="CurrencyRates"><i class="fa fa-circle"></i>أسعار العملات</a></li>
+                                <li><a asp-controller="Localization" asp-action="Taxes"><i class="fa fa-circle"></i>الضرائب</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" asp-controller="Reports" asp-action="Index"><i data-feather="bar-chart"></i><span>التقارير</span></a>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="settings"></i><span>الإعدادات</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Settings" asp-action="Profile"><i class="fa fa-circle"></i>الملف الشخصي</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" asp-controller="Invoice" asp-action="Index"><i data-feather="archive"></i><span>الفواتير</span></a>
+                        </li>
+                        <li>
+                            <a class="sidebar-header" asp-controller="Account" asp-action="Login"><i data-feather="log-in"></i><span>تسجيل الدخول</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>          <div class="right-sidebar" id="right_side_bar">
+                <div>
+                    <div class="container p-0">
+                        <div class="modal-header p-l-20 p-r-20">
+                            <div class="col-sm-8 p-0">
+                                <h6 class="modal-title font-weight-bold">FRIEND LIST</h6>
+                            </div>
+                            <div class="col-sm-4 text-right p-0"><i class="mr-2" data-feather="settings"></i></div>
+                        </div>
+                    </div>
+                    <div class="friend-list-search mt-0">
+                        <input type="text" placeholder="search friend"><i class="fa fa-search"></i>
+                    </div>
+                    <div class="p-l-30 p-r-30">
+                        <div class="chat-box">
+                            <div class="people-list friend-list">
+                                <ul class="list">
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/user.png")" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Vincent Porter</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/user1.jpg")" alt="">
+                                        <div class="status-circle away"></div>
+                                        <div class="about">
+                                            <div class="name">Ain Chavez</div>
+                                            <div class="status"> 28 minutes ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/user2.jpg")" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Kori Thomas</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/user3.jpg")" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Erica Hughes</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/man.png")" alt="">
+                                        <div class="status-circle offline"></div>
+                                        <div class="about">
+                                            <div class="name">Ginger Johnston</div>
+                                            <div class="status"> 2 minutes ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/user5.jpg")" alt="">
+                                        <div class="status-circle away"></div>
+                                        <div class="about">
+                                            <div class="name">Prasanth Anand</div>
+                                            <div class="status"> 2 hour ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="@Url.Content("~/Admin/assets/images/dashboard/designer.jpg")" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Hileri Jecno</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-body">
+
+             <!-- المحتوى الأساسي -->
+<div id="main-content" class="fade-content">
+    @RenderBody()
+</div>
+
+            </div>
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 footer-copyright">
+                            <p class="mb-0">Copyright 2019 © Multikart All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="pull-right mb-0">Hand crafted & made with<i class="fa fa-heart"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+    </div>
+    <!-- 🔄 اللودر -->
+<div id="page-loader" class="loader hidden">
+    <div class="spinner"></div>
+</div>
+    <!-- الأساسيات -->
+    <script src="@Url.Content("~/Admin/assets/js/jquery-3.3.1.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/popper.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/bootstrap.js")"></script>
+
+    <!-- الأيقونات -->
+    <script src="@Url.Content("~/Admin/assets/js/icons/feather-icon/feather.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/icons/feather-icon/feather-icon.js")"></script>
+
+    <!-- القوائم والواجهة -->
+    <script src="@Url.Content("~/Admin/assets/js/sidebar-menu.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/chat-menu.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/height-equal.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/admin-script.js")"></script>
+
+    <!-- مكتبات الصور -->
+    <script src="@Url.Content("~/Admin/assets/js/lazysizes.min.js")"></script>
+
+    <!-- الجداول -->
+    <script src="@Url.Content("~/Admin/assets/js/datatables/jquery.dataTables.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/datatables/custom-basic.js")"></script>
+
+    <!-- الرسوم البيانية -->
+   @*  <script src="@Url.Content("~/Admin/assets/js/chart/chartist/chartist.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/chart/chartjs/chart.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/chart/peity-chart/peity.jquery.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/chart/sparkline/sparkline.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/dashboard/default.js")"></script> *@
+
+    <!-- إضافات أخرى -->
+    <script src="@Url.Content("~/Admin/assets/js/prism/prism.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/clipboard/clipboard.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/custom-card/custom-card.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/counter/jquery.waypoints.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/counter/jquery.counterup.min.js")"></script>
+    <script src="@Url.Content("~/Admin/assets/js/counter/counter-custom.js")"></script>
+
+    <!-- إشعارات Toastr -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.min.js"></script>
+
+    <!-- حاوية لتجميع السكربتات الجديدة (يمكن تغييرها) -->
+    <div id="extra-scripts" aria-hidden="true"></div>
+  
+    <!-- السكربتات الخاصة بـ MVC -->
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    @* @await Html.PartialAsync("_StatusMessage") *@
+    <style>
+/* ✨ التأثير البصري للانتقال */
+.fade-content {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+/* 🔄 اللودر */
+.loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+}
+
+.loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #ddd;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+    <!-- السكربت الرئيسي لإدارة التنقّل الديناميكي -->
+    <script>
+        (function () {
+            const content = document.querySelector('#main-content');
+            const loader = document.querySelector('#page-loader');
+            const EXTRA_SCRIPTS_CONTAINER_ID = 'extra-scripts';
+            const extraScriptsContainer = document.getElementById(EXTRA_SCRIPTS_CONTAINER_ID);
+
+            // تتبع السكربتات المحمّلة حسب src
+            const loadedScriptSrcs = new Set();
+            // تتبع النصوص الداخلية (inline) التي تم تنفيذها لمنع التنفيذ المكرر
+            const executedInlineHashes = new Set();
+
+            // اعتبار السكربتات الموجودة حالياً كمحمّلة (لو في صفحة تم تحميلها أصلاً)
+            document.querySelectorAll('script[src]').forEach(s => {
+                try { loadedScriptSrcs.add(new URL(s.getAttribute('src'), location.origin).href); } catch(e) { loadedScriptSrcs.add(s.getAttribute('src')); }
+            });
+            document.querySelectorAll('script:not([src])').forEach(s => {
+                const txt = (s.textContent || '').trim();
+                if (txt) executedInlineHashes.add(hashString(txt));
+            });
+
+            function hashString(str) {
+                // دالة تجزئة بسيطة جدًا (ليس تشفيرًا) لمقارنة السكربتات inline
+                let h = 2166136261 >>> 0;
+                for (let i = 0; i < str.length; i++) {
+                    h ^= str.charCodeAt(i);
+                    h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+                }
+                return (h >>> 0).toString(16);
+            }
+
+            function copyAttributes(from, to) {
+                const attrs = ['type', 'async', 'defer', 'crossorigin', 'integrity', 'nomodule', 'referrerpolicy'];
+                attrs.forEach(name => {
+                    if (from.hasAttribute && from.hasAttribute(name)) {
+                        const val = from.getAttribute(name);
+                        if (val === null || val === '') to.setAttribute(name, '');
+                        else to.setAttribute(name, val);
+                    }
+                });
+            }
+
+            // يحوّل src مثل "~/js/x.js" أو مسارات نسبية إلى URL صالح
+            function resolveSrc(src) {
+                if (!src) return src;
+                src = src.trim();
+                // معالجة ~/ إلى / (asp.net يقدّم عادة روابط كاملة لكن لو بقي "~/" نتعامل معها)
+                if (src.startsWith('~/')) src = src.replace(/^~\//, '/');
+                try {
+                    return new URL(src, location.origin).href;
+                } catch (e) {
+                    return src; // لو فشل نستعمل النص كما هو
+                }
+            }
+
+            // تنفيذ جميع السكربتات الموجودة في الوثيقة المجمعة (doc)
+            async function executeScriptsFromDoc(doc) {
+                // نجمع كل السكربتات من entire document (يحتوي #main-content و ما وضعه RenderSection)
+                const allScripts = Array.from(doc.querySelectorAll('script'));
+
+                // نريد تنفيذ السكربتات بترتيب ظهورها في الوثيقة المراد تحميلها
+                for (const oldScript of allScripts) {
+                    const rawSrc = oldScript.getAttribute('src');
+                    const isExternal = rawSrc && rawSrc.trim() !== '';
+                    const type = oldScript.type || '';
+
+                    if (isExternal) {
+                        const resolved = resolveSrc(rawSrc);
+                        // لو محمل بالفعل نتخطاه
+                        if (loadedScriptSrcs.has(resolved)) {
+                            continue;
+                        }
+
+                        // أنشئ عنصر سكربت جديد وانقله للحاوية
+                        await new Promise(resolve => {
+                            const newScript = document.createElement('script');
+                            // ضع src المحلولة حتى يعمل كـ absolute
+                            newScript.src = resolved;
+                            // انسخ السمات المهمة
+                            copyAttributes(oldScript, newScript);
+                            if (type) newScript.type = type;
+
+                            // onload -> اعتبره محمل
+                            newScript.onload = () => {
+                                loadedScriptSrcs.add(resolved);
+                                resolve();
+                            };
+                            newScript.onerror = (e) => {
+                                console.error('فشل تحميل السكربت:', resolved, e);
+                                // استمر حتى لو فشل
+                                resolve();
+                            };
+
+                            // اذا السكربت يحمل سمة async فنحن لا ننتظر على onload
+                            const isAsync = newScript.hasAttribute('async');
+
+                            extraScriptsContainer.appendChild(newScript);
+
+                            if (isAsync) {
+                                // ضع كـ محمل سريع دون انتظار
+                                loadedScriptSrcs.add(resolved);
+                                resolve();
+                            }
+                            // وإلا الحلقة تنتظر حتى onload ينادي resolve
+                        });
+
+                    } else {
+                        // سكربت داخلي: تجنّب تنفيذ نفس النص مرتين
+                        const text = (oldScript.textContent || '').trim();
+                        if (!text) continue;
+                        const h = hashString(text);
+                        if (executedInlineHashes.has(h)) continue;
+
+                        try {
+                            const inline = document.createElement('script');
+                            copyAttributes(oldScript, inline);
+                            inline.textContent = text;
+                            extraScriptsContainer.appendChild(inline);
+                            executedInlineHashes.add(h);
+                        } catch (ex) {
+                            console.error('خطأ أثناء تنفيذ سكربت داخلي:', ex);
+                        }
+                    }
+                }
+            }
+
+            async function loadPage(url, addToHistory = true) {
+                try {
+                    content.classList.add('fade-out');
+                    loader.classList.remove('hidden');
+                    await new Promise(r => setTimeout(r, 150));
+
+                    const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                    if (!response.ok) throw new Error('حالة الشبكة غير OK: ' + response.status);
+
+                    const html = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    const newContentInner = doc.querySelector('#main-content')?.innerHTML;
+                    if (newContentInner == null) {
+                        console.warn('لم أجِد #main-content في الصفحة المحمّلة — سيتم فتح الرابط كاملاً.');
+                        window.location.href = url;
+                        return;
+                    }
+
+                    // استبدال المحتوى
+                    content.innerHTML = newContentInner;
+                                       initializePageComponents(); // استدعاء دالة التهيئه بعد تحميل المحتوى الجديد
+
+
+                    // نظف الحاوية ثم نفّذ السكربتات الجديدة
+                    extraScriptsContainer.innerHTML = '';
+                    await executeScriptsFromDoc(doc);
+
+                    // عنوان جديد لو موجود
+                    const newTitle = doc.querySelector('title')?.textContent;
+                    if (newTitle) document.title = newTitle;
+
+                    if (addToHistory) history.pushState({ url }, '', url);
+
+                } catch (err) {
+                    console.error('❌ خطأ أثناء تحميل الصفحة:', err);
+                } finally {
+                    content.classList.remove('fade-out');
+                    setTimeout(() => loader.classList.add('hidden'), 120);
+                }
+            }
+                    function initializePageComponents() {
+            // تحقق أولاً مما إذا كان الجدول موجودًا في الصفحة الحالية
+            const table = $('#categories-table');
+            if (table.length > 0) {
+
+                // (إجراء احترازي) قم بتدمير أي نسخة قديمة من الجدول قبل إعادة إنشائه
+                if ($.fn.DataTable.isDataTable('#categories-table')) {
+                    table.DataTable().destroy();
+                }
+
+                // الآن قم بتهيئة الجدول من جديد
+                table.DataTable({
+                    "language": {
+                        "url": "//cdn.datatables.net/plug-ins/1.10.21/i18n/Arabic.json"
+                    },
+                    "pageLength": 10
+                });
+            }
+
+            // يمكنك إضافة أكواد تهيئة أخرى هنا لمكونات أخرى
+            // مثلا: initializeSelect2();
+        }
+
+            // روابط data-link عامة (يمكن استخدام asp-generated href أو href النهائي)
+            document.addEventListener('click', e => {
+                const link = e.target.closest('a[data-link]');
+                if (!link) return;
+                e.preventDefault();
+                const url = link.getAttribute('href') || link.dataset.href;
+                if (!url || url === '#') return;
+                loadPage(url, true);
+            });
+
+            window.addEventListener('popstate', e => {
+                const url = e.state?.url || location.pathname;
+                loadPage(url, false);
+            });
+
+            window.addEventListener('DOMContentLoaded', () => {
+                history.replaceState({ url: location.pathname }, '', location.pathname);
+            });
+
+            // نعرّض SPA للاختبار
+            window.SPA = { loadPage, loadedScriptSrcs };
+
+        })();
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

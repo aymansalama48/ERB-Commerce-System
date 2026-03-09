@@ -1,0 +1,1702 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>المتجر الجميل - قالب متجر إلكتروني</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="@Url.Content("~/assets/vendor/bootstrap/css/bootstrap.rtl.min.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/vendor/bootstrap-icons/bootstrap-icons.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/vendor/swiper/swiper-bundle.min.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/vendor/aos/aos.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/vendor/glightbox/css/glightbox.min.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/vendor/drift-zoom/drift-basic.css")" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="@Url.Content("~/assets/css/main.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/css/rtl.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/css/arabic-style.css")" rel="stylesheet">
+  <link href="@Url.Content("~/assets/css/mobile-sidebar.css")" rel="stylesheet">
+
+
+    <!-- إخفاء زر قائمة الجوال أثناء فتح سلة التسوق -->
+  <style>
+  .cart-open #sidebarToggle{display:none !important;}
+
+
+
+        /*===============================================
+          CSS الحل الجذري: إخفاء زر الفتح (#sidebarToggle) عند فتح القائمة
+        ===============================================*/
+
+        /* 1. الشريط الجانبي: يجب أن يكون في أعلى طبقة */
+        .mobile-sidebar {
+            /* ... الخصائص كما هي (width: 100%, right: -100%, إلخ) ... */
+            z-index: 9999; /* 💡 التأكيد على أعلى قيمة لـ Z-Index */
+        }
+
+        /* 2. الخلفية المظللة */
+        .sidebar-backdrop {
+            z-index: 9998; /* أقل بدرجة واحدة من الشريط الجانبي */
+            /* ... باقي الخصائص ... */
+        }
+
+        /* 💡 3. الفئة الجديدة لإخفاء زر الفتح (الزر الذي يحمل ID=sidebarToggle) */
+        /* يجب تطبيق هذه الفئة على الزر نفسه عن طريق الـ JavaScript */
+        .header-action-btn.is-hidden {
+            visibility: hidden !important; /* إخفاء تام */
+            opacity: 0 !important; /* إخفاء بسلاسة */
+            pointer-events: none !important; /* 💡 الأهم: منع النقر نهائياً */
+        }
+
+        /* ... باقي تنسيقات الأزرار والإطارات الخفيفة (btn-light, megamenu-btn) كما هي ... */
+        /*===============================================
+          CSS FOR MOBILE SIDEBAR (Full Screen & Borders)
+        ===============================================*/
+
+        /* 1. إخفاء الشريط الجانبي على شاشات الكمبيوتر الكبيرة (الـ Desktop) */
+        @@media (min-width: 992px) {
+            .mobile-sidebar {
+                display: none !important; /* إخفاء تام على شاشات الكمبيوتر */
+            }
+        }
+
+        /* الهيكل الأساسي للشريط الجانبي (للسلاسة وعرض الشاشة الكاملة) */
+        .mobile-sidebar {
+            background-color: #fff;
+            /* 💡 التعديل هنا: لجعل العرض 100% من الشاشة */
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            /* 💡 التعديل هنا: الإخفاء يتم بإزاحته خارج الشاشة بالكامل */
+            right: -100%;
+            z-index: 1050;
+            /* حركة فتح وإغلاق سلسة - تبقى كما هي */
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: none;
+        }
+
+            /* الفئة التي تضاف لفتح الشريط الجانبي (إذا كنت تستخدمها في الـ JS) */
+            .mobile-sidebar.open {
+                right: 0; /* 💡 الفتح: يظهر الشريط بالكامل على الشاشة */
+            }
+
+        /* تنسيقات زر الإغلاق (X) */
+        .close-sidebar {
+            color: #343a40 !important;
+            opacity: 1;
+            transition: color 0.2s ease-in-out;
+        }
+        /* ... باقي تنسيقات زر الإغلاق ... */
+
+
+        /* 💡 تطبيق الإطار الأسود الخفيف (Border) والسلاسة على الروابط الرئيسية */
+        .sidebar-nav .btn-light,
+        .megamenu-btn {
+            /* الإطار الأسود الخفيف الموحد */
+            border: 1px solid #ced4da !important;
+            color: #212529 !important;
+            background-color: #f8f9fa !important;
+            border-radius:20px;
+            /* حركة سلسة للـ Hover */
+            transition: background-color 0.25s ease-in-out, border-color 0.25s ease-in-out, transform 0.15s ease-out;
+            box-shadow: none !important;
+        }
+
+            /* 💡 تأثير Hover السلس والمميز */
+            .sidebar-nav .btn-light:hover,
+            .megamenu-btn:hover {
+                background-color: #e9ecef !important;
+                border-color: #adb5bd !important;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            }
+
+        /* تطبيق الإطار الأسود الخفيف على بوكس الاتصال */
+        .sidebar-section.bg-light.rounded {
+            border-radius: 15px !important;
+            border: 1px solid #ced4da;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+            .sidebar-section.bg-light.rounded:hover {
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            }
+
+        /* تحسين حركة الـ Collapse الداخلية والسهم */
+        .megamenu-btn .toggle-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .megamenu-btn[aria-expanded="true"] .toggle-icon {
+            transform: rotate(-180deg);
+        }
+
+        .collapse {
+            transition: height 0.3s ease-in-out !important;
+        }
+  </style>
+  <!-- =======================================================
+  * Template Name: NiceShop
+  * Template URL: https://bootstrapmade.com/niceshop-bootstrap-ecommerce-template/
+  * Updated: Aug 26 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <!-- ملاحظة: هذا القالب يستخدم Tag Helpers للروابط (asp-controller, asp-action)
+       ويستخدم @Url.Content للصور والملفات الثابتة ضمن wwwroot -->
+
+  <header id="header" class="header sticky-top">
+    <!-- Top Bar -->
+    <div class="top-bar py-2">
+      <div class="container-fluid container-xl">
+        <div class="row align-items-center">
+          <div class="col-lg-4 d-none d-lg-flex">
+            <div class="top-bar-item">
+              <i class="bi bi-telephone-fill ms-2"></i>
+              <span>بحاجة للمساعدة؟ اتصل بنا: </span>
+              <a href="tel:+1234567890">+1 (234) 567-890</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-12 text-center">
+            <div class="announcement-slider swiper init-swiper">
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "slidesPerView": 1,
+                  "direction": "vertical",
+                  "effect": "slide"
+                }
+              </script>
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">🚚 شحن مجاني للطلبات فوق 50 دولار</div>
+                <div class="swiper-slide">💰 ضمان استرداد الأموال خلال 30 يوم</div>
+                <div class="swiper-slide">🎁 خصم 20% على طلبك الأول</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 d-none d-lg-block">
+            <div class="d-flex justify-content-end">
+              <div class="top-bar-item dropdown me-3">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                  <i class="bi bi-translate me-2"></i>EN
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-check2 me-2 selected-icon"></i>English</a></li>
+                  <li><a class="dropdown-item" href="#">Español</a></li>
+                  <li><a class="dropdown-item" href="#">Français</a></li>
+                  <li><a class="dropdown-item" href="#">Deutsch</a></li>
+                </ul>
+              </div>
+              <div class="top-bar-item dropdown">
+                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+                  <i class="bi bi-currency-dollar me-2"></i>USD
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#"><i class="bi bi-check2 me-2 selected-icon"></i>USD</a></li>
+                  <li><a class="dropdown-item" href="#">EUR</a></li>
+                  <li><a class="dropdown-item" href="#">GBP</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="main-header">
+      <div class="container-fluid container-xl">
+        <div class="d-flex py-3 align-items-center justify-content-between">
+
+          <!-- Logo -->
+          <!-- شعار الموقع: رابط إلى الصفحة الرئيسية باستخدام Tag Helpers -->
+          <a asp-controller="Home" data-link asp-action="Index" data-link class="logo d-flex align-items-center">
+            <!-- Uncomment the line below if you also wish to use an image logo -->
+            <!-- <img src="assets/img/logo.webp" alt=""> -->
+            <h1 class="sitename">المتجر الجميل</h1>
+          </a>
+
+          <!-- Search -->
+          <!-- نموذج البحث (لا يزال ثابتاً، حدثه وفق احتياجك) -->
+          <form class="search-form desktop-search-form">
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="ابحث عن المنتجات">
+              <button class="btn" type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Actions -->
+          <div class="header-actions d-flex align-items-center justify-content-end">
+
+            <!-- Mobile Search Toggle -->
+            <button class="header-action-btn mobile-search-toggle d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearch" aria-expanded="false" aria-controls="mobileSearch">
+              <i class="bi bi-search"></i>
+            </button>
+
+            <!-- Account -->
+            <div class="dropdown account-dropdown">
+              <button class="header-action-btn" data-bs-toggle="dropdown">
+                <i class="bi bi-person"></i>
+              </button>
+              <div class="dropdown-menu">
+                <div class="dropdown-header">
+                  <h6>مرحباً بك في <span class="sitename">المتجر الجميل</span></h6>
+                  <p class="mb-0">إدارة حسابك وطلباتك</p>
+                </div>
+                <div class="dropdown-body">
+                  <a class="dropdown-item d-flex align-items-center" href="account.html">
+                    <i class="bi bi-person-circle ms-2"></i>
+                    <span>حسابي</span>
+                  </a>
+                  <a class="dropdown-item d-flex align-items-center" href="account.html">
+                    <i class="bi bi-bag-check ms-2"></i>
+                    <span>طلباتي</span>
+                  </a>
+                  <a class="dropdown-item d-flex align-items-center" href="account.html">
+                    <i class="bi bi-heart ms-2"></i>
+                    <span>المفضلة</span>
+                  </a>
+                  <a class="dropdown-item d-flex align-items-center" href="account.html">
+                    <i class="bi bi-gear ms-2"></i>
+                    <span>الإعدادات</span>
+                  </a>
+                </div>
+                <div class="dropdown-footer">
+                  <a href="register.html" class="btn btn-primary w-100 mb-2">تسجيل الدخول</a>
+                  <a href="login.html" class="btn btn-outline-primary w-100">حساب جديد</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wishlist -->
+            <a href="account.html" class="header-action-btn d-none d-md-block">
+              <i class="bi bi-heart"></i>
+              <span class="badge">0</span>
+            </a>
+
+            <!-- Cart -->
+            <div class="cart-dropdown">
+              <button class="header-action-btn" id="cartToggle">
+                <i class="bi bi-cart3"></i>
+                <span class="badge">3</span>
+              </button>
+              
+              <!-- Cart Popup -->
+              <div class="cart-popup">
+                <div class="cart-header">
+                  <h5>سلة التسوق <span class="cart-count">(3 منتجات)</span></h5>
+                  <button class="close-cart">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+                
+                <div class="cart-items">
+                  <!-- Cart Item -->
+                  <div class="cart-item">
+                    <!-- صورة منتج داخل السلة -->
+                    <img src="@Url.Content("~/assets/img/product/product-1.webp")" alt="منتج 1">
+                    <div class="item-details">
+                      <h6>سماعات بلوتوث</h6>
+                      <div class="price">2,999 جنيه</div>
+                      <div class="quantity-controls">
+                        <button class="control-btn minus-btn"><i class="bi bi-dash-lg"></i></button>
+                        <input type="number" class="quantity-input" value="1" min="1" max="99">
+                        <button class="control-btn plus-btn"><i class="bi bi-plus-lg"></i></button>
+                      </div>
+                    </div>
+                    <button class="remove-item">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+
+                  <!-- Cart Item -->
+                  <div class="cart-item">
+                    <!-- صورة منتج داخل السلة -->
+                    <img src="@Url.Content("~/assets/img/product/product-2.webp")" alt="منتج 2">
+                    <div class="item-details">
+                      <h6>ساعة ذكية</h6>
+                      <div class="price">4,599 جنيه</div>
+                      <div class="quantity-controls">
+                        <button class="control-btn minus-btn"><i class="bi bi-dash-lg"></i></button>
+                        <input type="number" class="quantity-input" value="1" min="1" max="99">
+                        <button class="control-btn plus-btn"><i class="bi bi-plus-lg"></i></button>
+                      </div>
+                    </div>
+                    <button class="remove-item">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+
+                  <!-- Cart Item -->
+                  <div class="cart-item">
+                    <!-- صورة منتج داخل السلة -->
+                    <img src="@Url.Content("~/assets/img/product/product-3.webp")" alt="منتج 3">
+                    <div class="item-details">
+                      <h6>سماعات لاسلكية</h6>
+                      <div class="price">1,899 جنيه</div>
+                      <div class="quantity-controls">
+                        <button class="control-btn minus-btn"><i class="bi bi-dash-lg"></i></button>
+                        <input type="number" class="quantity-input" value="1" min="1" max="99">
+                        <button class="control-btn plus-btn"><i class="bi bi-plus-lg"></i></button>
+                      </div>
+                    </div>
+                    <button class="remove-item">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="cart-footer">
+                  <div class="subtotal">
+                    <span>المجموع</span>
+                    <span class="total-price">9,497 جنيه</span>
+                  </div>
+                  <div class="cart-buttons">
+                    <a href="cart.html" class="btn btn-view-cart">عرض السلة</a>
+                    <a href="checkout.html" class="btn btn-checkout">إتمام الشراء</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Navigation Toggle -->
+            <button class="header-action-btn mobile-nav-toggle d-xl-none" id="sidebarToggle">
+              <i class="bi bi-list"></i>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <div class="mobile-sidebar shadow-lg">
+
+
+
+            <div class="mobile-sidebar-header d-flex justify-content-between align-items-center p-3 border-bottom">
+
+                <h5 class="m-0 d-flex align-items-center">
+
+                    <i class="bi bi-shop me-2 text-dark fs-4"></i>
+
+                    المتجر الجميل
+
+                </h5>
+
+                <button type="button" class="close-sidebar btn btn-link p-0 text-dark fs-3" aria-label="إغلاق القائمة">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+
+
+
+            <div class="mobile-sidebar-content p-3 overflow-y-auto">
+
+
+
+                <div class="sidebar-section mb-4">
+
+                    <form class="search-form">
+
+                        <div class="input-group">
+
+                            <input type="text" class="form-control form-control-lg border-dark" placeholder="ابحث عن المنتجات" aria-label="ابحث عن المنتجات">
+
+                            <button class="btn btn-dark" type="submit">
+
+                                <i class="bi bi-search"></i>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+
+                <div class="sidebar-section mb-4 border-bottom pb-3">
+
+                    <nav class="sidebar-nav d-grid gap-2">
+
+
+
+                        <a class="nav-item btn btn-light text-start py-2" data-link asp-controller="Home" asp-action="Index">
+
+                            <i class="bi bi-house-door-fill me-2 fs-5"></i><span>الرئيسية</span>
+
+                        </a>
+
+                        <a class="nav-item btn btn-light text-start py-2" data-link asp-controller="About" asp-action="Index">
+
+                            <i class="bi bi-info-circle me-2 fs-5"></i><span>من نحن</span>
+
+                        </a>
+
+                        <a class="nav-item btn btn-light text-start py-2" data-link asp-controller="Category" asp-action="Index">
+
+                            <i class="bi bi-grid-fill me-2 fs-5"></i><span>الأقسام</span>
+
+                        </a>
+
+                        <a class="nav-item btn btn-light text-start py-2" data-link asp-controller="Product" asp-action="Details">
+
+                            <i class="bi bi-box me-2 fs-5"></i><span>تفاصيل المنتج</span>
+
+                        </a>
+
+
+
+                        <div class="nav-item dropdown-toggle-parent">
+
+                            <a href="#" class="nav-item btn btn-light megamenu-btn text-start py-2 w-100 d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#megaMenu1Content" aria-expanded="false" aria-controls="megaMenu1Content">
+
+                                <div>
+
+                                    <i class="bi bi-tags me-2 fs-5"></i>
+
+                                    <span>منتجات متجرنا (الكل)</span>
+
+                                </div>
+
+                                <i class="bi bi-chevron-down toggle-icon"></i>
+
+                            </a>
+
+
+
+                            <div class="collapse pt-2" id="megaMenu1Content">
+
+                                <ul class="list-unstyled ps-3 sub-menu d-grid gap-1">
+
+                                    <li><a href="#" class="sub-nav-item">المنتجات المميزة</a></li>
+
+                                    <li><a href="#" class="sub-nav-item">الوافدون الجدد</a></li>
+
+                                    <li><a href="#" class="sub-nav-item">عروض التخفيضات</a></li>
+
+
+
+                                    <li class="nested-dropdown">
+
+                                        <a href="#" class="sub-nav-item fw-bold d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#m1-clothing">
+
+                                            الملابس (Clothing)
+
+                                            <i class="bi bi-chevron-down toggle-icon ms-auto"></i>
+
+                                        </a>
+
+                                        <div class="collapse" id="m1-clothing">
+
+                                            <ul class="list-unstyled ps-3">
+
+                                                <li><a href="#" class="sub-sub-nav-item">ملابس رجالية</a></li>
+
+                                                <li><a href="#" class="sub-sub-nav-item">ملابس نسائية</a></li>
+
+                                            </ul>
+
+                                        </div>
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="nav-item dropdown-toggle-parent">
+
+                            <a href="#" class="nav-item btn btn-light megamenu-btn text-start py-2 w-100 d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#megaMenu2Content" aria-expanded="false" aria-controls="megaMenu2Content">
+
+                                <div>
+
+                                    <i class="bi bi-people me-2 fs-5"></i>
+
+                                    <span>أقسام الموضة</span>
+
+                                </div>
+
+                                <i class="bi bi-chevron-down toggle-icon"></i>
+
+                            </a>
+
+
+
+                            <div class="collapse pt-2" id="megaMenu2Content">
+
+                                <ul class="list-unstyled ps-3 sub-menu d-grid gap-1">
+
+                                    <li><a href="#" class="sub-nav-item fw-bold">تصفح أقسام النساء</a></li>
+
+                                    <li><a href="#" class="sub-nav-item fw-bold">تصفح أقسام الرجال</a></li>
+
+
+
+                                    <li class="nested-dropdown">
+
+                                        <a href="#" class="sub-nav-item fw-bold d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#m2-accessories">
+
+                                            الإكسسوارات
+
+                                            <i class="bi bi-chevron-down toggle-icon ms-auto"></i>
+
+                                        </a>
+
+                                        <div class="collapse" id="m2-accessories">
+
+                                            <ul class="list-unstyled ps-3">
+
+                                                <li><a href="#" class="sub-sub-nav-item">حقائب اليد</a></li>
+
+                                                <li><a href="#" class="sub-sub-nav-item">النظارات</a></li>
+
+                                            </ul>
+
+                                        </div>
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <a class="nav-item btn btn-light text-start py-2 d-flex justify-content-between align-items-center" data-link asp-controller="Cart" asp-action="Index">
+
+                            <div><i class="bi bi-cart3 me-2 fs-5"></i><span>سلة التسوق</span></div><span class="badge bg-danger rounded-pill">3</span>
+
+                        </a>
+
+                        <a class="nav-item btn btn-light text-start py-2" data-link asp-controller="Checkout" asp-action="Index">
+
+                            <i class="bi bi-credit-card-2-front-fill me-2 fs-5"></i><span>إتمام الشراء</span>
+
+                        </a>
+
+                    </nav>
+
+                </div>
+
+
+
+                <div class="sidebar-section mb-4 border-bottom pb-3">
+
+                    <h6 class="text-secondary mb-2">معلومات إضافية</h6>
+
+                    <a class="nav-item d-block text-secondary py-1" asp-controller="About" asp-action="Index"><i class="bi bi-info-circle me-2"></i> من نحن</a>
+
+                    <a class="nav-item d-block text-secondary py-1" asp-controller="Contact" asp-action="Index"><i class="bi bi-envelope me-2"></i> اتصل بنا</a>
+
+                    <a class="nav-item d-block text-secondary py-1" asp-controller="FAQ" asp-action="Index"><i class="bi bi-question-circle me-2"></i> الأسئلة الشائعة</a>
+
+                </div>
+
+
+
+                <div class="sidebar-section mb-4 p-3 bg-light rounded">
+
+                    <div class="contact-info d-flex align-items-start">
+
+                        <i class="bi bi-headset me-3 fs-3 text-dark"></i>
+
+                        <div>
+
+                            <small class="text-muted d-block">بحاجة للمساعدة؟</small>
+
+                            <a href="tel:+1234567890" class="phone-number fw-bold text-dark">+1 (234) 567-890</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="sidebar-section">
+
+                    <h6 class="text-secondary mb-2">الإعدادات</h6>
+
+                    <div class="language-currency d-flex flex-column">
+
+                        <div class="dropdown w-100 mb-2">
+
+                            <button class="btn btn-outline-dark w-100 dropdown-toggle text-start d-flex align-items-center justify-content-between" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+                                <i class="bi bi-translate me-2"></i> اللغة (English)
+
+                            </button>
+
+                            <ul class="dropdown-menu w-100">
+
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-check2 me-2 text-success"></i>English</a></li>
+
+                                <li><a class="dropdown-item" href="#">Español</a></li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="dropdown w-100">
+
+                            <button class="btn btn-outline-dark w-100 dropdown-toggle text-start d-flex align-items-center justify-content-between" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+                                <i class="bi bi-currency-dollar me-2"></i> العملة (EGP)
+
+                            </button>
+
+                            <ul class="dropdown-menu w-100">
+
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-check2 me-2 text-success"></i>USD</a></li>
+
+                                <li><a class="dropdown-item" href="#">EUR</a></li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <!-- Navigation -->
+    <div class="header-nav d-none d-xl-block">
+      <div class="container-fluid container-xl position-relative">
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <!-- روابط القائمة العلوية باستخدام Tag Helpers -->
+            <li><a asp-controller="Home" asp-action="Index" data-link class="active">الرئيسية</a></li>
+            <li><a asp-controller="About" asp-action="Index">من نحن</a></li>
+            <li><a asp-controller="Category" asp-action="Index">الأقسام</a></li>
+            <li><a asp-controller="Product" asp-action="Details">تفاصيل المنتج</a></li>
+            <li><a asp-controller="Cart" asp-action="Index">سلة التسوق</a></li>
+            <li><a asp-controller="Checkout" asp-action="Index">إتمام الشراء</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="no-load"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="#">Dropdown 1</a></li>
+                <li class="dropdown"><a "><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Deep Dropdown 1</a></li>
+                    <li><a href="#">Deep Dropdown 2</a></li>
+                    <li><a href="#">Deep Dropdown 3</a></li>
+                    <li><a href="#">Deep Dropdown 4</a></li>
+                    <li><a href="#">Deep Dropdown 5</a></li>
+                  </ul>
+                </li>
+                <li><a href="#">Dropdown 2</a></li>
+                <li><a href="#">Dropdown 3</a></li>
+                <li><a href="#">Dropdown 4</a></li>
+              </ul>
+            </li>
+
+            <!-- Products Mega Menu 1 -->
+            <li class="products-megamenu-1"><a href="#"><span>Megamenu 1</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+
+              <!-- Products Mega Menu 1 Mobile View -->
+              <ul class="mobile-megamenu">
+
+                <li><a href="#">Featured Products</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Sale Items</a></li>
+
+                <li class="dropdown"><a href="#"><span>Clothing</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Men's Wear</a></li>
+                    <li><a href="#">Women's Wear</a></li>
+                    <li><a href="#">Kids Collection</a></li>
+                    <li><a href="#">Sportswear</a></li>
+                    <li><a href="#">Accessories</a></li>
+                  </ul>
+                </li>
+
+                <li class="dropdown"><a href="#"><span>Electronics</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Laptops</a></li>
+                    <li><a href="#">Audio Devices</a></li>
+                    <li><a href="#">Smart Home</a></li>
+                    <li><a href="#">Accessories</a></li>
+                  </ul>
+                </li>
+
+                <li class="dropdown"><a href="#"><span>Home &amp; Living</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Furniture</a></li>
+                    <li><a href="#">Decor</a></li>
+                    <li><a href="#">Kitchen</a></li>
+                    <li><a href="#">Bedding</a></li>
+                    <li><a href="#">Lighting</a></li>
+                  </ul>
+                </li>
+
+                <li class="dropdown"><a href="#"><span>Beauty</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Skincare</a></li>
+                    <li><a href="#">Makeup</a></li>
+                    <li><a href="#">Haircare</a></li>
+                    <li><a href="#">Fragrances</a></li>
+                    <li><a href="#">Personal Care</a></li>
+                  </ul>
+                </li>
+
+              </ul><!-- End Products Mega Menu 1 Mobile View -->
+
+              <!-- Products Mega Menu 1 Desktop View -->
+              <div class="desktop-megamenu">
+
+                <div class="megamenu-tabs">
+                  <ul class="nav nav-tabs" id="productMegaMenuTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" id="featured-tab" data-bs-toggle="tab" data-bs-target="#featured-content-1862" type="button" aria-selected="true" role="tab">Featured</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="new-tab" data-bs-toggle="tab" data-bs-target="#new-content-1862" type="button" aria-selected="false" tabindex="-1" role="tab">New Arrivals</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="sale-tab" data-bs-toggle="tab" data-bs-target="#sale-content-1862" type="button" aria-selected="false" tabindex="-1" role="tab">Sale</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="category-tab" data-bs-toggle="tab" data-bs-target="#category-content-1862" type="button" aria-selected="false" tabindex="-1" role="tab">Categories</button>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Tabs Content -->
+                <div class="megamenu-content tab-content">
+
+                  <!-- Featured Tab -->
+                  <div class="tab-pane fade show active" id="featured-content-1862" role="tabpanel" aria-labelledby="featured-tab">
+                    <div class="product-grid">
+                      <div class="product-card">
+                        <div class="product-image">
+                          <!-- صورة منتج مميز (Featured) -->
+                          <img src="@Url.Content("~/assets/img/product/product-1.webp")" alt="Featured Product" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                          <h5>Premium Headphones</h5>
+                          <p class="price">$129.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-2.webp")" alt="Featured Product" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                          <h5>Smart Watch</h5>
+                          <p class="price">$199.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-3.webp")" alt="Featured Product" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                          <h5>Wireless Earbuds</h5>
+                          <p class="price">$89.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-4.webp")" alt="Featured Product" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                          <h5>Bluetooth Speaker</h5>
+                          <p class="price">$79.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- New Arrivals Tab -->
+                  <div class="tab-pane fade" id="new-content-1862" role="tabpanel" aria-labelledby="new-tab">
+                    <div class="product-grid">
+                      <div class="product-card">
+                        <div class="product-image">
+                          <!-- صورة منتج (وصل حديثاً) -->
+                          <img src="@Url.Content("~/assets/img/product/product-5.webp")" alt="New Arrival" loading="lazy">
+                          <span class="badge-new">New</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Fitness Tracker</h5>
+                          <p class="price">$69.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-6.webp")" alt="New Arrival" loading="lazy">
+                          <span class="badge-new">New</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Wireless Charger</h5>
+                          <p class="price">$39.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-7.webp")" alt="New Arrival" loading="lazy">
+                          <span class="badge-new">New</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Smart Bulb Set</h5>
+                          <p class="price">$49.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-8.webp")" alt="New Arrival" loading="lazy">
+                          <span class="badge-new">New</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Portable Power Bank</h5>
+                          <p class="price">$59.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Sale Tab -->
+                  <div class="tab-pane fade" id="sale-content-1862" role="tabpanel" aria-labelledby="sale-tab">
+                    <div class="product-grid">
+                      <div class="product-card">
+                        <div class="product-image">
+                          <!-- صورة منتج (تخفيضات) -->
+                          <img src="@Url.Content("~/assets/img/product/product-9.webp")" alt="Sale Product" loading="lazy">
+                          <span class="badge-sale">-30%</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Wireless Keyboard</h5>
+                          <p class="price"><span class="original-price">$89.99</span> $62.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-10.webp")" alt="Sale Product" loading="lazy">
+                          <span class="badge-sale">-25%</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Gaming Mouse</h5>
+                          <p class="price"><span class="original-price">$59.99</span> $44.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-11.webp")" alt="Sale Product" loading="lazy">
+                          <span class="badge-sale">-40%</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>Desk Lamp</h5>
+                          <p class="price"><span class="original-price">$49.99</span> $29.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                      <div class="product-card">
+                        <div class="product-image">
+                          <img src="@Url.Content("~/assets/img/product/product-12.webp")" alt="Sale Product" loading="lazy">
+                          <span class="badge-sale">-20%</span>
+                        </div>
+                        <div class="product-info">
+                          <h5>USB-C Hub</h5>
+                          <p class="price"><span class="original-price">$39.99</span> $31.99</p>
+                          <a href="#" class="btn-view">View Product</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Categories Tab -->
+                  <div class="tab-pane fade" id="category-content-1862" role="tabpanel" aria-labelledby="category-tab">
+                    <div class="category-grid">
+                      <div class="category-column">
+                        <h4>Clothing</h4>
+                        <ul>
+                          <li><a href="#">Men's Wear</a></li>
+                          <li><a href="#">Women's Wear</a></li>
+                          <li><a href="#">Kids Collection</a></li>
+                          <li><a href="#">Sportswear</a></li>
+                          <li><a href="#">Accessories</a></li>
+                        </ul>
+                      </div>
+                      <div class="category-column">
+                        <h4>Electronics</h4>
+                        <ul>
+                          <li><a href="#">Smartphones</a></li>
+                          <li><a href="#">Laptops</a></li>
+                          <li><a href="#">Audio Devices</a></li>
+                          <li><a href="#">Smart Home</a></li>
+                          <li><a href="#">Accessories</a></li>
+                        </ul>
+                      </div>
+                      <div class="category-column">
+                        <h4>Home &amp; Living</h4>
+                        <ul>
+                          <li><a href="#">Furniture</a></li>
+                          <li><a href="#">Decor</a></li>
+                          <li><a href="#">Kitchen</a></li>
+                          <li><a href="#">Bedding</a></li>
+                          <li><a href="#">Lighting</a></li>
+                        </ul>
+                      </div>
+                      <div class="category-column">
+                        <h4>Beauty</h4>
+                        <ul>
+                          <li><a href="#">Skincare</a></li>
+                          <li><a href="#">Makeup</a></li>
+                          <li><a href="#">Haircare</a></li>
+                          <li><a href="#">Fragrances</a></li>
+                          <li><a href="#">Personal Care</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div><!-- End Products Mega Menu 1 Desktop View -->
+
+            </li><!-- End Products Mega Menu 1 -->
+            <!-- Products Mega Menu 2 -->
+            <li class="products-megamenu-2"><a href="#"><span>Megamenu 2</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+
+              <!-- Products Mega Menu 2 Mobile View -->
+              <ul class="mobile-megamenu">
+
+                <li><a href="#">Women</a></li>
+                <li><a href="#">Men</a></li>
+                <li><a href="#">Kids'</a></li>
+
+                <li class="dropdown"><a href="#"><span>Clothing</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Shirts &amp; Tops</a></li>
+                    <li><a href="#">Coats &amp; Outerwear</a></li>
+                    <li><a href="#">Underwear</a></li>
+                    <li><a href="#">Sweatshirts</a></li>
+                    <li><a href="#">Dresses</a></li>
+                    <li><a href="#">Swimwear</a></li>
+                  </ul>
+                </li>
+
+                <li class="dropdown"><a href="#"><span>Shoes</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Boots</a></li>
+                    <li><a href="#">Sandals</a></li>
+                    <li><a href="#">Heels</a></li>
+                    <li><a href="#">Loafers</a></li>
+                    <li><a href="#">Slippers</a></li>
+                    <li><a href="#">Oxfords</a></li>
+                  </ul>
+                </li>
+
+                <li class="dropdown"><a href="#"><span>Accessories</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Handbags</a></li>
+                    <li><a href="#">Eyewear</a></li>
+                    <li><a href="#">Hats</a></li>
+                    <li><a href="#">Watches</a></li>
+                    <li><a href="#">Jewelry</a></li>
+                    <li><a href="#">Belts</a></li>
+                  </ul>
+                </li>
+
+                <li class="dropdown"><a href="#"><span>Specialty Sizes</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                  <ul>
+                    <li><a href="#">Plus Size</a></li>
+                    <li><a href="#">Petite</a></li>
+                    <li><a href="#">Wide Shoes</a></li>
+                    <li><a href="#">Narrow Shoes</a></li>
+                  </ul>
+                </li>
+
+              </ul><!-- End Products Mega Menu 2 Mobile View -->
+
+              <!-- Products Mega Menu 2 Desktop View -->
+              <div class="desktop-megamenu">
+
+                <div class="megamenu-tabs">
+                  <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" id="womens-tab" data-bs-toggle="tab" data-bs-target="#womens-content-1883" type="button" aria-selected="true" role="tab">WOMEN</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="mens-tab" data-bs-toggle="tab" data-bs-target="#mens-content-1883" type="button" aria-selected="false" tabindex="-1" role="tab">MEN</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="kids-tab" data-bs-toggle="tab" data-bs-target="#kids-content-1883" type="button" aria-selected="false" tabindex="-1" role="tab">KIDS</button>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Tabs Content -->
+                <div class="megamenu-content tab-content">
+
+                  <!-- Women Tab -->
+                  <div class="tab-pane fade show active" id="womens-content-1883" role="tabpanel" aria-labelledby="womens-tab">
+                    <div class="category-layout">
+                      <div class="categories-section">
+                        <div class="category-headers">
+                          <h4>Clothing</h4>
+                          <h4>Shoes</h4>
+                          <h4>Accessories</h4>
+                          <h4>Specialty Sizes</h4>
+                        </div>
+
+                        <div class="category-links">
+                          <div class="link-row">
+                            <a href="#">Shirts &amp; Tops</a>
+                            <a href="#">Boots</a>
+                            <a href="#">Handbags</a>
+                            <a href="#">Plus Size</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Coats &amp; Outerwear</a>
+                            <a href="#">Sandals</a>
+                            <a href="#">Eyewear</a>
+                            <a href="#">Petite</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Underwear</a>
+                            <a href="#">Heels</a>
+                            <a href="#">Hats</a>
+                            <a href="#">Wide Shoes</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Sweatshirts</a>
+                            <a href="#">Loafers</a>
+                            <a href="#">Watches</a>
+                            <a href="#">Narrow Shoes</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Dresses</a>
+                            <a href="#">Slippers</a>
+                            <a href="#">Jewelry</a>
+                            <a href="#"></a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Swimwear</a>
+                            <a href="#">Oxfords</a>
+                            <a href="#">Belts</a>
+                            <a href="#"></a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">View all</a>
+                            <a href="#">View all</a>
+                            <a href="#">View all</a>
+                            <a href="#"></a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="featured-section">
+                        <div class="featured-image">
+                          <!-- صورة مميزة قسم النساء -->
+                          <img src="@Url.Content("~/assets/img/product/product-f-1.webp")" alt="Women's Heels Collection">
+                          <div class="featured-content">
+                            <h3>Women's<br>Bags<br>Collection</h3>
+                            <a href="#" class="btn-shop">Shop now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Men Tab -->
+                  <div class="tab-pane fade" id="mens-content-1883" role="tabpanel" aria-labelledby="mens-tab">
+                    <div class="category-layout">
+                      <div class="categories-section">
+                        <div class="category-headers">
+                          <h4>Clothing</h4>
+                          <h4>Shoes</h4>
+                          <h4>Accessories</h4>
+                          <h4>Specialty Sizes</h4>
+                        </div>
+
+                        <div class="category-links">
+                          <div class="link-row">
+                            <a href="#">Shirts &amp; Polos</a>
+                            <a href="#">Sneakers</a>
+                            <a href="#">Watches</a>
+                            <a href="#">Big &amp; Tall</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Jackets &amp; Coats</a>
+                            <a href="#">Boots</a>
+                            <a href="#">Belts</a>
+                            <a href="#">Slim Fit</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Underwear</a>
+                            <a href="#">Loafers</a>
+                            <a href="#">Ties</a>
+                            <a href="#">Wide Shoes</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Hoodies</a>
+                            <a href="#">Dress Shoes</a>
+                            <a href="#">Wallets</a>
+                            <a href="#">Extended Sizes</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Suits</a>
+                            <a href="#">Sandals</a>
+                            <a href="#">Sunglasses</a>
+                            <a href="#"></a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Activewear</a>
+                            <a href="#">Slippers</a>
+                            <a href="#">Hats</a>
+                            <a href="#"></a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">View all</a>
+                            <a href="#">View all</a>
+                            <a href="#">View all</a>
+                            <a href="#"></a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="featured-section">
+                        <div class="featured-image">
+                          <!-- صورة مميزة قسم الرجال -->
+                          <img src="@Url.Content("~/assets/img/product/product-m-4.webp")" alt="Men's Footwear Collection">
+                          <div class="featured-content">
+                            <h3>Men's<br>Footwear<br>Collection</h3>
+                            <a href="#" class="btn-shop">Shop now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Kids Tab -->
+                  <div class="tab-pane fade" id="kids-content-1883" role="tabpanel" aria-labelledby="kids-tab">
+                    <div class="category-layout">
+                      <div class="categories-section">
+                        <div class="category-headers">
+                          <h4>Clothing</h4>
+                          <h4>Shoes</h4>
+                          <h4>Accessories</h4>
+                          <h4>By Age</h4>
+                        </div>
+
+                        <div class="category-links">
+                          <div class="link-row">
+                            <a href="#">T-shirts &amp; Tops</a>
+                            <a href="#">Sneakers</a>
+                            <a href="#">Backpacks</a>
+                            <a href="#">Babies (0-24 months)</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Outerwear</a>
+                            <a href="#">Boots</a>
+                            <a href="#">Hats &amp; Caps</a>
+                            <a href="#">Toddlers (2-4 years)</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Pajamas</a>
+                            <a href="#">Sandals</a>
+                            <a href="#">Socks</a>
+                            <a href="#">Kids (4-7 years)</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Sweatshirts</a>
+                            <a href="#">Slippers</a>
+                            <a href="#">Gloves</a>
+                            <a href="#">Older Kids (8-14 years)</a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Dresses</a>
+                            <a href="#">School Shoes</a>
+                            <a href="#">Scarves</a>
+                            <a href="#"></a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">Swimwear</a>
+                            <a href="#">Sports Shoes</a>
+                            <a href="#">Hair Accessories</a>
+                            <a href="#"></a>
+                          </div>
+                          <div class="link-row">
+                            <a href="#">View all</a>
+                            <a href="#">View all</a>
+                            <a href="#">View all</a>
+                            <a href="#"></a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="featured-section">
+                        <div class="featured-image">
+                          <!-- صورة مميزة قسم الأطفال -->
+                          <img src="@Url.Content("~/assets/img/product/product-9.webp")" alt="Kids' New Arrivals">
+                          <div class="featured-content">
+                            <h3>Kids<br>New<br>Arrivals</h3>
+                            <a href="#" class="btn-shop">Shop now</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div><!-- End Products Mega Menu 2 Desktop View -->
+
+            </li><!-- End Products Mega Menu 2 -->
+
+            <!-- رابط: اتصل بنا -->
+            <li><a asp-controller="Contact" asp-action="Index">Contact</a></li>
+
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Mobile Search Form -->
+    <div class="collapse" id="mobileSearch">
+      <div class="container">
+        <form class="search-form">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search for products">
+            <button class="btn" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main">
+
+        <!-- المحتوى الأساسي -->
+        <div id="main-content" class="fade-content">
+            @RenderBody()
+        </div>
+
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="footer-main">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-widget footer-about">
+              <!-- رابط الشعار في الفوتر -->
+              <a asp-controller="Home" asp-action="Index" class="logo">
+                <span class="sitename">المتجر الجميل</span>
+              </a>
+              <p>نحن نقدم لكم أفضل المنتجات بأعلى جودة وأفضل الأسعار. تسوق معنا واستمتع بتجربة تسوق فريدة مع خدمة عملاء متميزة.</p>
+
+              <div class="social-links mt-4">
+                <h5>تواصل معنا</h5>
+                <div class="social-icons">
+                  <!-- روابط تواصل اجتماعي: حدثها بروابط حقيقة لاحقاً -->
+                  <a href="#" aria-label="فيسبوك"><i class="bi bi-facebook"></i></a>
+                  <a href="#" aria-label="انستغرام"><i class="bi bi-instagram"></i></a>
+                  <a href="#" aria-label="تويتر"><i class="bi bi-twitter-x"></i></a>
+                  <a href="#" aria-label="تيك توك"><i class="bi bi-tiktok"></i></a>
+                  <a href="#" aria-label="بنترست"><i class="bi bi-pinterest"></i></a>
+                  <a href="#" aria-label="يوتيوب"><i class="bi bi-youtube"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 col-sm-6">
+            <div class="footer-widget">
+              <h4>التسوق</h4>
+              <ul class="footer-links">
+                <li><a href="category.html">وصل حديثاً</a></li>
+                <li><a href="category.html">الأكثر مبيعاً</a></li>
+                <li><a href="category.html">ملابس نسائية</a></li>
+                <li><a href="category.html">ملابس رجالية</a></li>
+                <li><a href="category.html">إكسسوارات</a></li>
+                <li><a href="category.html">التخفيضات</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 col-sm-6">
+            <div class="footer-widget">
+              <h4>الدعم</h4>
+              <ul class="footer-links">
+                <li><a href="support.html">مركز المساعدة</a></li>
+                <li><a href="account.html">تتبع الطلب</a></li>
+                <li><a href="shiping-info.html">معلومات الشحن</a></li>
+                <li><a href="return-policy.html">الإرجاع والاستبدال</a></li>
+                <li><a href="#">دليل المقاسات</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-widget">
+              <h4>معلومات الاتصال</h4>
+              <div class="footer-contact">
+                <div class="contact-item">
+                  <i class="bi bi-geo-alt"></i>
+                  <span>123 شارع الموضة، القاهرة، مصر</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-telephone"></i>
+                  <span>+20 (123) 456-7890</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-envelope"></i>
+                  <span>info@niceshop.com</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-clock"></i>
+                  <span>السبت-الخميس: 9 ص - 6 م<br>الجمعة: 10 ص - 4 م<br>العطلات الرسمية: مغلق</span>
+                </div>
+              </div>
+
+              <div class="app-buttons mt-4">
+                <!-- زر تنزيل تطبيق (مثال) -->
+                <a href="#" class="app-btn">
+                  <i class="bi bi-apple"></i>
+                  <span>آب ستور</span>
+                </a>
+                <a href="#" class="app-btn">
+                  <i class="bi bi-google-play"></i>
+                  <span>جوجل بلاي</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-lg-6 col-md-12">
+            <div class="copyright">
+              <p>© جميع الحقوق محفوظة لـ <strong class="sitename">Ayman Salama</strong></p>
+            </div>
+            <div class="credits mt-1">
+              <!-- All the links in the footer should remain intact. -->
+              <!-- You can delete the links only if you've purchased the pro version. -->
+              <!-- Licensing information: https://bootstrapmade.com/license/ -->
+              <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+              تواصل <a href="https://www.facebook.com/ayman.salama.48">Facebook</a>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-12">
+            <div class="d-flex flex-wrap justify-content-lg-end justify-content-center align-items-center gap-4">
+              <div class="payment-methods">
+                <div class="payment-icons">
+                  <i class="bi bi-credit-card" aria-label="Credit Card"></i>
+                  <i class="bi bi-paypal" aria-label="PayPal"></i>
+                  <i class="bi bi-apple" aria-label="Apple Pay"></i>
+                  <i class="bi bi-google" aria-label="Google Pay"></i>
+                  <i class="bi bi-shop" aria-label="Shop Pay"></i>
+                  <i class="bi bi-cash" aria-label="Cash on Delivery"></i>
+                </div>
+              </div>
+
+              <div class="legal-links">
+                <!-- روابط قانونية بالفوتر باستخدام Tag Helpers -->
+                <a asp-controller="Legal" asp-action="Terms">الشروط والأحكام</a>
+                <a asp-controller="Legal" asp-action="Privacy">الخصوصية</a>
+                <a asp-controller="Legal" asp-action="Cookies">ملفات تعريف الارتباط</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+   <!-- Preloader -->
+  <div id="preloader">
+    <!-- From Uiverse.io by AHMED-MIT -->
+    <div class="spinner"></div>
+  </div> 
+
+
+
+    <!-- 🔄 اللودر -->
+    <div id="page-loader" class="loader hidden">
+        <div class="spinner"></div>
+    </div>
+
+  <!-- Vendor JS Files -->
+  <script src="@Url.Content("~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js")"></script>
+  <script src="@Url.Content("~/assets/vendor/php-email-form/validate.js")"></script>
+  <script src="@Url.Content("~/assets/vendor/swiper/swiper-bundle.min.js")"></script>
+  <script src="@Url.Content("~/assets/vendor/aos/aos.js")"></script>
+  <script src="@Url.Content("~/assets/vendor/glightbox/js/glightbox.min.js")"></script>
+  <script src="@Url.Content("~/assets/vendor/drift-zoom/Drift.min.js")"></script>
+  <script src="@Url.Content("~/assets/vendor/purecounter/purecounter_vanilla.js")"></script>
+
+  <!-- Main JS File -->
+  <script src="@Url.Content("~/assets/js/main.js")"></script>
+     <!-- إخفاء زر قائمة الجوال عند فتح السلة، وإظهاره عند الإغلاق -->
+    <script>
+    (function(){
+      var bodyEl = document.body;
+      var cartToggle = document.getElementById('cartToggle');
+      if(!cartToggle) return;
+      
+      var cartRoot = cartToggle.closest('.cart-dropdown');
+      if(!cartRoot) return;
+      
+      var popup = cartRoot.querySelector('.cart-popup');
+      var closeBtn = cartRoot.querySelector('.close-cart');
+      
+      // متغير لتتبع حالة السلة
+      var isCartOpen = false;
+      
+      function openCart(){ 
+        isCartOpen = true;
+        bodyEl.classList.add('cart-open'); 
+      }
+      
+      function closeCart(){ 
+        isCartOpen = false;
+        bodyEl.classList.remove('cart-open'); 
+      }
+      
+      // مراقبة تغيير الـ visibility للسلة
+      function checkCartVisibility() {
+        if (popup) {
+          var isVisible = popup.style.display !== 'none' && 
+                         popup.offsetParent !== null && 
+                         !popup.classList.contains('d-none');
+          
+          if (isVisible && !isCartOpen) {
+            openCart();
+          } else if (!isVisible && isCartOpen) {
+            closeCart();
+          }
+        }
+      }
+      
+      // مراقبة تغييرات DOM للسلة
+      if (popup) {
+        var observer = new MutationObserver(checkCartVisibility);
+        observer.observe(popup, { 
+          attributes: true, 
+          attributeFilter: ['style', 'class'] 
+        });
+      }
+      
+      // إضافة event listeners
+      if(cartToggle) {
+        cartToggle.addEventListener('click', function(e) {
+          setTimeout(checkCartVisibility, 50); // تأخير صغير للتأكد من تحديث DOM
+        });
+      }
+      
+      if(closeBtn) { 
+        closeBtn.addEventListener('click', closeCart); 
+      }
+      
+      // إغلاق عند النقر خارج النافذة المنبثقة
+      document.addEventListener('click', function(e){
+        if(!cartRoot.contains(e.target) && isCartOpen) {
+          closeCart();
+        }
+      });
+      
+      // فحص أولي
+      setTimeout(checkCartVisibility, 100);
+    })();
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+/* ✨ التأثير البصري للانتقال */
+.fade-content {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+/* 🔄 اللودر */
+.loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* ✅ الخلفية بقت بيضاء تمامًا */
+    background-color: #ffffff;
+
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+}
+
+.loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 🔁 دائرة التحميل */
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #e0e0e0;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+    <script>
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+          });
+        });
+    </script>
+
+    <script>
+        const content = document.querySelector('#main-content');
+        const loader = document.querySelector('#page-loader');
+
+        async function loadPage(url, addToHistory = true) {
+            try {
+                content.classList.add('fade-out');
+                loader.classList.remove('hidden');
+
+                await new Promise(resolve => setTimeout(resolve, 200));
+
+                const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                const html = await response.text();
+
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newContent = doc.querySelector('#main-content')?.innerHTML;
+
+                if (newContent) {
+                    content.innerHTML = newContent;
+                    if (addToHistory) history.pushState({ url }, "", url);
+                }
+
+            } catch (err) {
+                console.error("❌ خطأ أثناء تحميل الصفحة:", err);
+            } finally {
+                content.classList.remove('fade-out');
+                setTimeout(() => loader.classList.add('hidden'), 150);
+            }
+        }
+
+        // 🧭 التعامل مع الضغط على الروابط
+        document.addEventListener('click', e => {
+            const link = e.target.closest('a[data-link]');
+            if (!link) return;
+
+            const url = link.getAttribute('href');
+
+            // 🛑 استثناء اللينكات الفارغة أو اللي فيها # أو dropdown
+            if (
+                !url ||
+                url.trim() === '#' ||
+                url.startsWith('javascript:') ||
+                link.closest('.dropdown') ||              // أي لينك داخل dropdown
+                link.classList.contains('dropdown-toggle') || // زرار فتح القائمة
+                link.classList.contains('no-load')           // لينكات مخصصة تتجاهل التحميل
+            ) return;
+
+            e.preventDefault();
+            loadPage(url, true);
+        });
+
+        // 🔙 التعامل مع الرجوع والتقديم
+        window.addEventListener('popstate', e => {
+            const url = e.state?.url || location.pathname;
+            loadPage(url, false);
+        });
+
+        // 🏁 حفظ الصفحة الحالية
+        window.addEventListener('DOMContentLoaded', () => {
+            history.replaceState({ url: location.pathname }, "", location.pathname);
+        });
+    </script>
+</body>
+
+</html>        
+
+
+

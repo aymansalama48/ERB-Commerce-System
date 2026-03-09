@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BL/BL.csproj" Id="957c8863-30c3-4872-af50-93c61a3b372d" />
+  <Project Path="Domains/Domains.csproj" Id="217ed011-70a1-481e-8a73-5fe2ed73b72f" />
+  <Project Path="E Commerce/E Commerce.csproj" />
+</Solution>

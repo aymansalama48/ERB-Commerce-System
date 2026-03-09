@@ -1,0 +1,60 @@
+C:\Users\ayman\source\repos\E Commerce\Domains\bin\Debug\net10.0\Domains.staticwebassets.endpoints.json
+C:\Users\ayman\source\repos\E Commerce\Domains\bin\Debug\net10.0\Domains.deps.json
+C:\Users\ayman\source\repos\E Commerce\Domains\bin\Debug\net10.0\Domains.dll
+C:\Users\ayman\source\repos\E Commerce\Domains\bin\Debug\net10.0\Domains.pdb
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.csproj.AssemblyReference.cache
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.AssemblyInfoInputs.cache
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.AssemblyInfo.cs
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.csproj.CoreCompileInputs.cache
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\scopedcss\bundle\Domains.styles.css
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets\msbuild.Domains.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets\msbuild.Domains.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets\msbuild.build.Domains.props
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets\msbuild.buildMultiTargeting.Domains.props
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets\msbuild.buildTransitive.Domains.props
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets.pack.json
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.dll
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\refint\Domains.dll
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\Domains.pdb
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\ref\Domains.dll
+C:\Users\ayman\source\repos\E Commerce\Domains\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\bin\Debug\net10.0\Domains.staticwebassets.endpoints.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\bin\Debug\net10.0\Domains.deps.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\bin\Debug\net10.0\Domains.dll
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\bin\Debug\net10.0\Domains.pdb
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.csproj.AssemblyReference.cache
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.AssemblyInfoInputs.cache
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.AssemblyInfo.cs
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.csproj.CoreCompileInputs.cache
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.sourcelink.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\scopedcss\bundle\Domains.styles.css
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets\msbuild.Domains.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets\msbuild.Domains.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets\msbuild.build.Domains.props
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets\msbuild.buildMultiTargeting.Domains.props
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets\msbuild.buildTransitive.Domains.props
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\staticwebassets.pack.json
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.dll
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\refint\Domains.dll
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\Domains.pdb
+C:\Users\ayman\source\repos\ERB-Commerce-System\Backend\Domains\obj\Debug\net10.0\ref\Domains.dll
